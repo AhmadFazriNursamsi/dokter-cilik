@@ -1,32 +1,22 @@
-# React + TypeScript + Vite
+# Klinik Dokter Cilik
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Game main dokter-dokteran untuk anak, berbahasa Indonesia. Anak memilih pasien di ruang tunggu lalu merawatnya:
 
-Currently, two official plugins are available:
+- **Demam**: ukur suhu dengan termometer, beri sirup, tempel kompres
+- **Lutut luka**: bersihkan dengan kapas, oles salep, tempel plester
+- **Batuk**: cari 3 detak jantung dengan stetoskop, beri obat batuk
+- **Sakit gigi**: sikat sampai bersih, lalu kumur
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Pasien yang sembuh memberi stiker untuk buku stiker. Semua gambar dibuat sendiri (SVG), dan narator memakai suara edge-tts.
 
-## React Compiler
+## Menjalankan
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev                 # buka http://localhost:5173
+python3 scripts/suara.py    # buat ulang suara narator (butuh uv + ffmpeg)
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## APK Android
+
+Setiap push ke `main` membuat GitHub Actions membangun game, membungkusnya di `android/` (WebView + WebViewAssetLoader, layar mendatar), lalu menerbitkan Release `apk-v1.0.N`. Aplikasi mengecek dan memasang pembaruan sendiri dari Releases.

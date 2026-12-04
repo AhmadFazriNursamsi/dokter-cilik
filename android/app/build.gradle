@@ -1,0 +1,49 @@
+plugins {
+    id 'com.android.application'
+}
+
+def runNumber = (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
+def keystorePath = System.getenv('DC_KEYSTORE_PATH')
+
+android {
+    namespace 'id.laravelia.doktercilik'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'id.laravelia.doktercilik'
+        minSdk 26
+        targetSdk 34
+        versionCode runNumber
+        versionName "1.0.${runNumber}"
+    }
+
+    signingConfigs {
+        release {
+            if (keystorePath) {
+                storeFile file(keystorePath)
+                storeType 'pkcs12'
+                storePassword System.getenv('DC_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('DC_KEY_ALIAS')
+                keyPassword System.getenv('DC_KEYSTORE_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig keystorePath ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    // Membuka game (hasil build React di assets/) lewat https://appassets.androidplatform.net,
+    // karena modul JavaScript tidak bisa dimuat dari file://
+    implementation 'androidx.webkit:webkit:1.12.1'
+}
