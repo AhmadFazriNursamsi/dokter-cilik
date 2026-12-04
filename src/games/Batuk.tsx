@@ -36,10 +36,10 @@ export function Batuk({ pasien, ekspresi, setEkspresi, selesai }: PropsGame) {
   function dengar(u: Titik) {
     let terdekat = -1
     TITIK_DETAK.forEach((t, i) => {
-      if (!ketemu[i] && jarak(u, t) < 130) terdekat = i
+      if (!ketemu[i] && jarak(u, t) < 170) terdekat = i
     })
     setDekat(terdekat)
-    const i = TITIK_DETAK.findIndex((t, j) => !ketemu[j] && jarak(u, t) < 48)
+    const i = TITIK_DETAK.findIndex((t, j) => !ketemu[j] && jarak(u, t) < 80)
     if (i < 0) return
     sfx.detak()
     const baru = ketemu.map((k, j) => k || j === i)
@@ -98,7 +98,7 @@ export function Batuk({ pasien, ekspresi, setEkspresi, selesai }: PropsGame) {
             rumah={RAK[0]}
             aktif
             onLepas={(u) => {
-              if (jarak(u, mulut) < 100) {
+              if (jarak(u, mulut) < 150) {
                 sfx.teguk()
                 setEkspresi('mangap')
                 setLangkah('beres')

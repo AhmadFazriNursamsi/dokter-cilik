@@ -70,7 +70,7 @@ export function AlatSeret({ nama, rumah, onGerak, onLepas, aktif }: Props) {
 }
 
 /** Tangan petunjuk: bergerak dari alat ke sasaran bila anak belum bergerak beberapa detik. */
-export function Petunjuk({ dari, ke, jeda = 5000, kunci }: { dari: Titik; ke: Titik; jeda?: number; kunci: string }) {
+export function Petunjuk({ dari, ke, jeda = 3500, kunci }: { dari: Titik; ke: Titik; jeda?: number; kunci: string }) {
   const [tampil, setTampil] = useState(false)
   useEffect(() => {
     setTampil(false)

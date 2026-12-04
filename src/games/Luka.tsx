@@ -15,7 +15,7 @@ export function Luka({ pasien, setEkspresi, selesai }: PropsGame) {
     () =>
       Array.from({ length: 8 }, (_, i) => {
         const a = (i / 8) * Math.PI * 2 + Math.random() * 0.5
-        const r = 25 + Math.random() * 45
+        const r = 20 + Math.random() * 35
         return { x: LUKA.x + Math.cos(a) * r * 1.3, y: LUKA.y + Math.sin(a) * r, hp: 1, s: 7 + Math.random() * 6 }
       }),
     [],
@@ -36,16 +36,18 @@ export function Luka({ pasien, setEkspresi, selesai }: PropsGame) {
   function gosokKapas(u: Titik) {
     let kena = false
     const baru = kotoran.map((k) => {
-      if (k.hp > 0 && jarak(u, k) < 60) {
+      if (k.hp > 0 && jarak(u, k) < 95) {
         kena = true
-        return { ...k, hp: Math.max(0, k.hp - 0.12) }
+        return { ...k, hp: Math.max(0, k.hp - 0.2) }
       }
       return k
     })
     if (!kena) return
     sfx.gosok(3200)
-    setKotoran(baru)
-    if (baru.every((k) => k.hp <= 0)) {
+    // Sisa sedikit (>= 80% bersih): sisanya ikut hilang agar anak tidak terjebak
+    const bersih = baru.filter((k) => k.hp <= 0).length / baru.length
+    setKotoran(bersih >= 0.8 ? baru.map((k) => ({ ...k, hp: 0 })) : baru)
+    if (bersih >= 0.8) {
       sfx.ding()
       setEkspresi('biasa')
       ucap('luka_salep')
@@ -56,8 +58,8 @@ export function Luka({ pasien, setEkspresi, selesai }: PropsGame) {
   function olesSalep(u: Titik) {
     const prev = terakhir.current
     terakhir.current = u
-    if (!prev || jarak(u, LUKA) > 110) return
-    const tambah = jarak(u, prev) / 1400
+    if (!prev || jarak(u, LUKA) > 150) return
+    const tambah = jarak(u, prev) / 900
     if (tambah <= 0) return
     sfx.gosok(1500)
     const n = Math.min(1, salep + tambah)
@@ -132,7 +134,7 @@ export function Luka({ pasien, setEkspresi, selesai }: PropsGame) {
             rumah={RAK[0]}
             aktif
             onLepas={(u) => {
-              if (jarak(u, LUKA) < 130) {
+              if (jarak(u, LUKA) < 190) {
                 sfx.tempel()
                 setPlester(true)
                 setEkspresi('senang')

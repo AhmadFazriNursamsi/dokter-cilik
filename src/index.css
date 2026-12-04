@@ -1,7 +1,7 @@
 * { box-sizing: border-box; }
 html, body, #root { margin: 0; height: 100%; overflow: hidden; background: #8CCBC1; }
 body {
-  font-family: 'Baloo 2', 'Nunito', 'Comic Sans MS', system-ui, sans-serif;
+  font-family: 'Baloo 2', system-ui, sans-serif;
   color: #3B2418;
   user-select: none;
   -webkit-user-select: none;
@@ -11,9 +11,9 @@ body {
 button { font-family: inherit; cursor: pointer; }
 
 .layar { position: fixed; inset: 0; overflow: hidden; }
-.panggung { position: absolute; transform-origin: 0 0; overflow: hidden; }
-.latar { position: absolute; left: 0; top: 0; pointer-events: none; }
-.adegan-dekat { position: absolute; left: 0; top: 0; pointer-events: none; }
+.panggung { position: absolute; transform-origin: 0 0; overflow: visible; }
+.latar { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
+.adegan-dekat { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
 .pasien-besar { position: absolute; pointer-events: none; }
 
 /* ---------- Alat ---------- */
@@ -99,11 +99,11 @@ button { font-family: inherit; cursor: pointer; }
 .judul { position: absolute; left: 600px; top: 150px; width: 620px; text-align: center; z-index: 10; }
 .judul-kecil { font-size: 56px; font-weight: 800; color: #00897B; letter-spacing: 2px; }
 .judul-besar {
-  font-size: 110px; font-weight: 900; color: #FF7043; line-height: 1;
+  font-size: 110px; font-weight: 800; color: #FF7043; line-height: 1;
   text-shadow: 0 6px 0 #FFFFFF, 0 10px 0 rgba(0,0,0,.08);
 }
 .tombol-main {
-  margin-top: 50px; border: none; border-radius: 50px; padding: 22px 70px; font-size: 52px; font-weight: 900;
+  margin-top: 50px; border: none; border-radius: 50px; padding: 22px 70px; font-size: 52px; font-weight: 800;
   background: #66BB6A; color: #FFFFFF; box-shadow: 0 10px 0 #388E3C; animation: denyut 1.4s ease-in-out infinite;
 }
 .tombol-main:active { transform: translateY(6px); box-shadow: 0 4px 0 #388E3C; animation: none; }
@@ -112,7 +112,7 @@ button { font-family: inherit; cursor: pointer; }
 @keyframes goyang { 0%,100% { transform: rotate(-2deg) } 50% { transform: rotate(2deg) } }
 
 /* ---------- Ruang tunggu ---------- */
-.judul-ruang { position: absolute; left: 0; right: 0; top: 50px; text-align: center; font-size: 52px; font-weight: 900; color: #E65100; }
+.judul-ruang { position: absolute; left: 0; right: 0; top: 50px; text-align: center; font-size: 52px; font-weight: 800; color: #E65100; }
 .tombol-stiker {
   position: absolute; right: 24px; top: 56px; border: none; border-radius: 30px; padding: 14px 26px;
   font-size: 30px; font-weight: 800; background: #FFFFFF; color: #6D4C41; box-shadow: 0 6px 0 #E0C9A6; z-index: 5;
@@ -138,7 +138,7 @@ button { font-family: inherit; cursor: pointer; }
 @keyframes jatuh { to { transform: translateY(780px) rotate(540deg) } }
 .loncat { animation: loncat 1s ease-in-out infinite; }
 @keyframes loncat { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-24px) } }
-.teks-sembuh { position: absolute; left: 600px; top: 70px; width: 640px; text-align: center; font-size: 96px; font-weight: 900; color: #FF7043; z-index: 10; line-height: 1.05; text-shadow: 0 6px 0 #FFFFFF; }
+.teks-sembuh { position: absolute; left: 600px; top: 70px; width: 640px; text-align: center; font-size: 96px; font-weight: 800; color: #FF7043; z-index: 10; line-height: 1.05; text-shadow: 0 6px 0 #FFFFFF; }
 .teks-sembuh span { font-size: 50px; color: #00796B; }
 .hadiah { position: absolute; left: 640px; top: 300px; width: 560px; text-align: center; z-index: 10; animation: muncul .5s ease-out; }
 .hadiah-label { font-size: 38px; font-weight: 800; color: #6D4C41; }
@@ -148,7 +148,7 @@ button { font-family: inherit; cursor: pointer; }
 }
 
 /* ---------- Buku stiker ---------- */
-.buku { position: absolute; inset: 0; background: #FFF8E1; padding: 24px 40px; }
+.buku { position: absolute; inset: 0; background: #FFF8E1; padding: 24px 40px; box-shadow: 0 0 0 1400px #FFF8E1; }
 .buku-kepala { display: flex; align-items: center; gap: 24px; }
 .buku-kepala h1 { margin: 0; font-size: 56px; color: #E65100; }
 .buku-total { margin-left: auto; font-size: 32px; font-weight: 800; color: #6D4C41; }
@@ -157,5 +157,5 @@ button { font-family: inherit; cursor: pointer; }
   position: relative; height: 170px; border-radius: 28px; background: #FFFFFF; display: grid; place-items: center;
   font-size: 96px; box-shadow: 0 6px 0 #FFE0B2;
 }
-.slot-stiker.kosong { background: #FFF3E0; color: #FFCC80; font-size: 70px; font-weight: 900; }
+.slot-stiker.kosong { background: #FFF3E0; color: #FFCC80; font-size: 70px; font-weight: 800; }
 .slot-stiker b { position: absolute; right: 14px; bottom: 8px; font-size: 28px; color: #FF7043; }

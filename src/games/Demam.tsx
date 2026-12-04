@@ -66,7 +66,7 @@ export function Demam({ pasien, ekspresi, setEkspresi, selesai }: PropsGame) {
             rumah={RAK[0]}
             aktif
             onLepas={(u) => {
-              if (jarak(u, mulut) < 90) {
+              if (jarak(u, mulut) < 140) {
                 sfx.tempel()
                 bacaSuhu()
                 return true
@@ -85,7 +85,7 @@ export function Demam({ pasien, ekspresi, setEkspresi, selesai }: PropsGame) {
             rumah={RAK[0]}
             aktif
             onLepas={(u) => {
-              if (jarak(u, mulut) < 100) {
+              if (jarak(u, mulut) < 150) {
                 setEkspresi('mangap')
                 sfx.teguk()
                 setDemam(0.5)
@@ -110,7 +110,7 @@ export function Demam({ pasien, ekspresi, setEkspresi, selesai }: PropsGame) {
             rumah={RAK[0]}
             aktif
             onLepas={(u) => {
-              if (jarak(u, dahi) < 110) {
+              if (jarak(u, dahi) < 160) {
                 sfx.tempel()
                 setKompres(true)
                 setDemam(0)

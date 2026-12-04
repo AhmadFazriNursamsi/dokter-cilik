@@ -42,6 +42,6 @@ for kunci, teks in BARIS.items():
             sys.exit(f"gagal {kunci}: {r.stderr[-300:]}")
         # buang hening di awal & akhir, mono 64 kbps (kecil untuk APK)
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", mentah, "-af",
-                        "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse",
+                        "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,loudnorm=I=-13:TP=-1:LRA=7",
                         "-ac", "1", "-b:a", "64k", tujuan], check=True)
     print("ok", kunci)

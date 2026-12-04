@@ -7,6 +7,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
+import android.media.AudioManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -14,6 +15,7 @@ import android.provider.Settings;
 import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
+import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
@@ -47,6 +49,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        setVolumeControlStream(AudioManager.STREAM_MUSIC); // tombol volume = volume suara game
         web = new WebView(this);
         web.setBackgroundColor(Color.parseColor("#CDEFEA"));
         setContentView(web);
@@ -66,6 +69,13 @@ public class MainActivity extends Activity {
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
                 return loader.shouldInterceptRequest(request.getUrl());
+            }
+
+            /** Mesin tampilan WebView berhenti (mis. memori HP penuh): muat ulang, jangan layar putih. */
+            @Override
+            public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
+                recreate();
+                return true;
             }
 
             @Override
@@ -128,6 +138,7 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         web.onResume();
+        ingatkanVolume();
         if (waitingPermission) {
             waitingPermission = false;
             if (Build.VERSION.SDK_INT < 26 || getPackageManager().canRequestPackageInstalls()) mulaiPembaruan();
@@ -141,6 +152,16 @@ public class MainActivity extends Activity {
         updater.cleanup(this);
         web.destroy();
         super.onDestroy();
+    }
+
+    /** Volume media kecil (kurang dari 40%): beri tahu agar suara dokter terdengar. */
+    private void ingatkanVolume() {
+        AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
+        if (am == null) return;
+        int max = am.getStreamMaxVolume(AudioManager.STREAM_MUSIC);
+        if (max > 0 && am.getStreamVolume(AudioManager.STREAM_MUSIC) * 10 < max * 4) {
+            Toast.makeText(this, "🔈 Suara HP kecil. Tekan tombol volume ATAS agar suara dokter terdengar.", Toast.LENGTH_LONG).show();
+        }
     }
 
     // ---------------- Pembaruan otomatis ----------------

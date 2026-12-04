@@ -47,9 +47,9 @@ export function Gigi({ pasien, setEkspresi, selesai }: PropsGame) {
   function sikat(u: Titik) {
     let kena = false
     const baru = noda.map((n) => {
-      if (n.hp > 0 && jarak(u, n) < 60) {
+      if (n.hp > 0 && jarak(u, n) < 90) {
         kena = true
-        return { ...n, hp: Math.max(0, n.hp - 0.1) }
+        return { ...n, hp: Math.max(0, n.hp - 0.16) }
       }
       return n
     })
@@ -59,8 +59,9 @@ export function Gigi({ pasien, setEkspresi, selesai }: PropsGame) {
     }
     if (!kena) return
     sfx.gosok(4000)
-    setNoda(baru)
-    if (baru.every((n) => n.hp <= 0)) {
+    const bersih = baru.filter((n) => n.hp <= 0).length / baru.length
+    setNoda(bersih >= 0.8 ? baru.map((n) => ({ ...n, hp: 0 })) : baru)
+    if (bersih >= 0.8) {
       sfx.ding()
       ucap('gigi_kumur')
       setLangkah('kumur')
